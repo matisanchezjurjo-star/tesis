@@ -102,9 +102,10 @@
   });
 
   // auto-hide UI hint
+  // Controls and cursor hide while presenting; any mouse movement brings them back.
   let t; addEventListener('mousemove', () => {
-    document.body.classList.add('ui'); clearTimeout(t);
-    t = setTimeout(() => document.body.classList.remove('ui'), 1800);
+    document.body.classList.add('ui'); document.body.classList.remove('idle'); clearTimeout(t);
+    t = setTimeout(() => { document.body.classList.remove('ui'); document.body.classList.add('idle'); }, 2200);
   });
 
   addEventListener('resize', fit);

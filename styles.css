@@ -336,15 +336,17 @@ p { color: var(--ink-2); }
 .closing .thanks { font-family: var(--serif); font-size: 36px; color: var(--accent); margin-top: auto; font-weight: 600; }
 
 /* ============ Chrome (controls) ============ */
-.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--accent); width: 0; transition: width .35s ease; z-index: 10; }
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--accent); width: 0; transition: width .45s ease; z-index: 10; box-shadow: 0 0 8px rgba(217,150,26,.45); }
+.progress-track { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(128,140,160,.22); z-index: 9; }
 .controls {
   position: fixed; right: 18px; bottom: 16px; z-index: 10;
   display: flex; align-items: center; gap: 4px;
   background: rgba(13,21,40,.72); backdrop-filter: blur(8px);
   border-radius: 999px; padding: 4px; color: #fff;
-  opacity: .25; transition: opacity .25s;
+  bottom: 20px; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s;
 }
-.controls:hover, body.ui .controls { opacity: 1; }
+.controls:hover, .controls:focus-within, body.ui .controls { opacity: 1; transform: none; }
+body.idle { cursor: none; }
 .controls button {
   all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 50%;
   display: grid; place-items: center;
@@ -417,7 +419,7 @@ p { color: var(--ink-2); }
   .closing .final { font-size: 18px; margin-top: 28px; }
   .closing .thanks { font-size: 28px; margin-top: 28px; }
   .pd-lead { font-size: 19px; }
-  .controls, .progress { display: none; }
+  .controls, .progress, .progress-track { display: none; }
 }
 
 /* ============ Print / PDF ============ */
@@ -429,7 +431,7 @@ p { color: var(--ink-2); }
   .slide { position: relative; opacity: 1; visibility: visible; width: 1600px; height: 900px; page-break-after: always; break-after: page; }
   .slide .rv { opacity: 1; transform: none; }
   .slide .bar .fill { width: var(--w); transition: none; }
-  .controls, .progress, .overview { display: none !important; }
+  .controls, .progress, .progress-track, .overview { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -629,7 +631,7 @@ p { color: var(--ink-2); }
   35% { filter: brightness(1.8); }
   100% { transform: scale(7); opacity: 0; filter: brightness(1); }
 }
-body.intro-on .controls, body.intro-on .progress { visibility: hidden; }
+body.intro-on .controls, body.intro-on .progress, body.intro-on .progress-track { visibility: hidden; }
 
 @media (max-width: 820px), (max-aspect-ratio: 4/5) {
   .ir-tr, .ir-br { display: none; }
