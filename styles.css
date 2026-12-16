@@ -1051,3 +1051,11 @@ body.intro-on .controls, body.intro-on .progress, body.intro-on .progress-track 
   .slide *, .slide *::before, .slide *::after { animation: none !important; }
 }
 .closing > .wm-radar { position: absolute; }
+
+/* Hoja de ruta sin indicadores: tarjetas compactas y centradas */
+.road { justify-content: center; }
+.road .g4 { align-items: start; }
+.road .phase p { flex: none; font-size: 20px; }
+.obj { padding: 18px 4px 0; }
+.road .phase { min-height: 0; padding: 30px 26px 34px; }
+.road .g4 { align-items: stretch; }

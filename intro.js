@@ -20,8 +20,7 @@
   const PERIOD = 2.2;           // seconds per sweep
   const TARGET = { a: 42, r: .58 };   // degrees from north, radius fraction
   const LOCK_T = 3.3;           // when lock-on starts
-  const OPEN_T = 6.2;           // when the deck opens
-  const blips = [
+    const blips = [
     { a: 118, r: .72 }, { a: 205, r: .44 }, { a: 300, r: .81 }, { a: 252, r: .63 },
     { a: 160, r: .31 }, { a: 330, r: .38 }, { a: 75, r: .86 }, { ...TARGET, target: true }
   ].map(b => ({ ...b, lit: -9 }));
@@ -138,7 +137,6 @@
       type(status, 'Vuelo irregular detectado');
       type(coords, '22°06′S · 65°36′W  ·  ALT 1.200 m  ·  SIN PLAN DE VUELO');
     }
-    if (t > OPEN_T) return finish();
     requestAnimationFrame(draw);
   }
 
@@ -156,7 +154,21 @@
     setTimeout(() => intro.remove(), 1100);
     removeEventListener('keydown', skip, true);
   }
-  function skip(e) { e.preventDefault(); e.stopImmediatePropagation(); finish(); }
+  // La intro queda en pantalla (sin numerarse) hasta que el presentador avanza.
+  const NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Spacebar', 'Enter'];
+  function skip(e) {
+    if (e.type === 'keydown') {
+      if (!NEXT.includes(e.key)) {
+        if (/^[fF]$/.test(e.key)) {                 // pantalla completa sigue funcionando
+          const d = document;
+          if (d.fullscreenElement) d.exitFullscreen && d.exitFullscreen();
+          else d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {});
+        }
+        e.preventDefault(); e.stopImmediatePropagation(); return;
+      }
+    }
+    e.preventDefault(); e.stopImmediatePropagation(); finish();
+  }
 
   addEventListener('keydown', skip, true);
   intro.addEventListener('click', skip);
