@@ -2,6 +2,11 @@
 
 Presentación web estática para la defensa. No necesita instalar nada ni compilar.
 
+## Versiones
+
+- **12 minutos (actual):** 17 diapositivas, en la raíz del sitio.
+- **15 minutos (anterior):** 20 diapositivas, en `/version-15min/`.
+
 ## Controles
 | Tecla | Acción |
 |---|---|
